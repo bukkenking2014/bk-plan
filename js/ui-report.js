@@ -12,7 +12,6 @@ function renderReport() {
       <button class="btn-gold" id="printBtn" title="開いた画面で「PDFに保存」を選ぶとPDFファイルになります">📄 PDFで保存 / 印刷</button>
     </div>
     ${renderCover()}
-    ${renderBreakEvenChartSection(result)}
     ${renderBreakEvenSection(result)}
     ${renderSimplePLSection(result)}
     ${renderMonthlyPLSection(result)}
@@ -82,28 +81,12 @@ function renderCover() {
     </div>`;
 }
 
-// 事業計画書 冒頭：黒字化のタイミングが一目でわかる月次棒グラフ（売上高／販売管理費／営業損益）
-function renderBreakEvenChartSection(result) {
-  const months = [...result.pl1.months, ...result.pl2.months];
-  const monthlyProfit = [...result.pl1.operatingIncome, ...result.pl2.operatingIncome];
-  // 営業損益を月次で積み上げた累計額。累計が初めてプラスに転じる月が事業全体としての黒字化タイミング。
-  let running = 0;
-  const cumulativeProfit = monthlyProfit.map(v => (running += v));
-  const chart = renderBreakEvenBarChart(months, cumulativeProfit, { title: '' });
-  return `
-    <section class="report-section">
-      <h2><span class="num">01</span> 黒字化のタイミング（月次24ヶ月）</h2>
-      <p class="small text-muted">営業損益を毎月積み上げた累計額の棒グラフです。累計が初めてプラスに転じる月が、事業全体としての黒字化タイミングです。</p>
-      ${chart}
-    </section>`;
-}
-
 function renderBreakEvenSection(result) {
   const be = result.breakEven;
   const st = result.staff;
   return `
     <section class="report-section">
-      <h2><span class="num">02</span> 損益分岐点と必要契約件数</h2>
+      <h2><span class="num">01</span> 損益分岐点と必要契約件数</h2>
       <div class="stat-cards">
         <div class="stat-card"><div class="label">人件費/年</div><div class="value">${yen(st.laborCostYear)}</div></div>
         <div class="stat-card"><div class="label">その他固定費/年</div><div class="value">${yen(result.otherCostsAnnual.grandTotal)}</div></div>
@@ -140,7 +123,7 @@ function renderSimplePLSection(result) {
   }
   return `
     <section class="report-section">
-      <h2><span class="num">03</span> 簡易P&L（1年目・2年目）</h2>
+      <h2><span class="num">02</span> 簡易P&L（1年目・2年目）</h2>
       ${block('1年目（稼働約半年）', s.year1)}
       ${block('2年目', s.year2)}
     </section>`;
@@ -201,7 +184,7 @@ function monthlyPLTable(pl) {
 function renderMonthlyPLSection(result) {
   return `
     <section class="report-section pl-monthly">
-      <h2><span class="num">04</span> 月次P&L</h2>
+      <h2><span class="num">03</span> 月次P&L</h2>
       <p class="small text-muted">金額は万円単位です。横にスクロールしても科目名は左端に固定表示されます。科目・並び・数字は事業計画検討書（Excel）のPLシートと同じです。1年目の販売管理費・営業損益には1ヵ月目の店舗組成費（イニシャル）を含みます（上の簡易P&Lは含めません）。（CF）の行はキャッシュ（資金）ベースの計算です。</p>
       <h3>PL（1年目）月次詳細</h3>
       ${monthlyPLTable(result.pl1)}
@@ -224,13 +207,13 @@ function renderSynergySection(result) {
   if (!rowsHtml) {
     return `
     <section class="report-section">
-      <h2><span class="num">05</span> 建築事業の利益イメージ</h2>
+      <h2><span class="num">04</span> 建築事業の利益イメージ</h2>
       <p class="small text-muted">「目標設定」ステップで対応する建築事業が選択されていません。</p>
     </section>`;
   }
   return `
     <section class="report-section">
-      <h2><span class="num">05</span> 建築事業の利益イメージ</h2>
+      <h2><span class="num">04</span> 建築事業の利益イメージ</h2>
       <div class="table-scroll">
       <table class="plain">
         <thead><tr><th>事業</th><th>単価</th><th>利益率</th><th>不動産分配利益率</th><th>年間受注頻度</th><th>年間利益</th></tr></thead>
